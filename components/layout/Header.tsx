@@ -19,7 +19,9 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
   const user = useCurrentUser();
 
   return (
-    <header className={`${pathname !== "/" ? "sticky top-0 z-40 " : ""}${["/", "/login", "/register"].includes(pathname) ? "bg-[#fdf9f2]" : pathname === "/checkout" ? "bg-[#F8F9FF]" : "bg-white"}`}>
+    <header
+      className={`${pathname !== "/" ? "sticky top-0 z-40 " : ""}${["/", "/login", "/register"].includes(pathname) ? "bg-[#fdf9f2]" : pathname === "/checkout" ? "bg-[#F8F9FF]" : "bg-white"}`}
+    >
       <div className="mx-auto flex max-w-[1184px] flex-wrap items-center justify-between gap-y-4 px-6 py-4">
         <Link href="/" className="flex items-center gap-3 font-bold uppercase">
           <Image
@@ -69,13 +71,23 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
           </Link>
           {hydrated && user ? (
             <Link href="/profile" className="flex items-center gap-3">
-              <Image src="/assets/auth/user.png" alt="" width={50} height={50} className="rounded-full" />
+              <Image
+                src="/assets/auth/user.png"
+                alt=""
+                width={50}
+                height={50}
+                className="rounded-full"
+              />
               Hai, {user.name.split(" ")[0]}!
             </Link>
           ) : (
             <>
-              <Link href="/login">Masuk</Link>
-              <Link href="/register" className="rounded-full bg-[#12ad3c] px-5 py-2.5 text-white hover:bg-[#0e9433]">
+              {/* WIP */}
+              <Link href="#">Masuk</Link>
+              <Link
+                href="#"
+                className="rounded-full bg-[#12ad3c] px-5 py-2.5 text-white hover:bg-[#0e9433]"
+              >
                 Daftar
               </Link>
             </>

@@ -1,7 +1,13 @@
 import Footer from "./Footer";
 import Header from "./Header";
 
-export default function PageShell({ children, bgColor }: { children: React.ReactNode; bgColor?: string }) {
+export default function PageShell({
+  children,
+  bgColor,
+}: {
+  children: React.ReactNode;
+  bgColor?: string;
+}) {
   return (
     <div
       className="mx-auto w-full max-w-[1920px] overflow-x-clip"

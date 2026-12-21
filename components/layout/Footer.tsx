@@ -2,9 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 
 const socials = [
-  { name: "Instagram", icon: "ig", href: "https://www.instagram.com/gasingthinkandplay/" },
+  {
+    name: "Instagram",
+    icon: "ig",
+    href: "https://www.instagram.com/gasingthinkandplay/",
+  },
   { name: "WhatsApp", icon: "wa", href: "https://wa.me/62881024328164" },
-  { name: "YouTube", icon: "yt", href: "https://www.youtube.com/@gasingacademy" },
+  {
+    name: "YouTube",
+    icon: "yt",
+    href: "https://www.youtube.com/@gasingacademy",
+  },
 ];
 const partners = [
   { name: "Gasing Academy Press", file: "press.svg" },
