@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Playfair_Display } from "next/font/google";
+import { Bricolage_Grotesque, Playfair_Display, Geist } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -24,7 +27,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${bricolage.variable} ${playfair.variable} scheme-light`}
+      className={cn("scheme-light", bricolage.variable, playfair.variable, "font-sans", geist.variable)}
     >
       <body className="bg-white font-sans text-[#141834] antialiased">
         {children}
