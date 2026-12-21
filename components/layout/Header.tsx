@@ -69,7 +69,7 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
           </Link>
           {hydrated && user ? (
             <Link href="/profile" className="flex items-center gap-3">
-              <Image src="/assets/auth/avatar.png" alt="" width={50} height={50} className="rounded-full" />
+              <Image src="/assets/auth/user.png" alt="" width={50} height={50} className="rounded-full" />
               Hai, {user.name.split(" ")[0]}!
             </Link>
           ) : (

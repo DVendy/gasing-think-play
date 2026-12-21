@@ -38,7 +38,7 @@ export default function ProfileForm({ user }: { user: Account }) {
       <div className="flex items-center justify-end gap-6 pt-3">
         {saved && <p role="status" className="mr-auto text-sm text-[#12ad3c]">Perubahan disimpan.</p>}
         <button type="button" onClick={() => setDialog("delete")} className="text-sm font-bold text-orange-600 underline">Hapus Akun</button>
-        <button type="submit" className={`${primaryButton} w-auto px-8`}>Simpan Perubahan</button>
+        <button type="submit" className={`px-8 ${primaryButton}`}>Simpan Perubahan</button>
       </div>
       <ChangePasswordDialog open={dialog === "password"} onClose={() => setDialog(null)} />
       <DeleteAccountDialog open={dialog === "delete"} onClose={() => setDialog(null)} email={user.email} />

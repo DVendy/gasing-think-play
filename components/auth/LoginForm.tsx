@@ -29,7 +29,7 @@ export default function LoginForm() {
         <a href="#" className="font-bold text-[#12ad3c]">Lupa kata sandi?</a>
       </div>
       {error && <p role="alert" className="text-sm text-orange-600">{error}</p>}
-      <button type="submit" className={primaryButton}>Masuk</button>
+      <button type="submit" className={`${primaryButton} w-full`}>Masuk</button>
       <p className="text-center text-xs text-slate-500">Belum punya akun? <Link href="/register" className="font-bold text-[#12ad3c] underline">Daftar</Link></p>
       <p className="text-center text-xs text-slate-400">Demo: rina@email.com / Password1!</p>
     </form>

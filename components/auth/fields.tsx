@@ -4,8 +4,8 @@ import { Check, Circle, Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { passwordRules } from "@/lib/password";
 
-export const inputClass = "mt-2 w-full rounded-xl border border-transparent bg-slate-100 px-4 py-3.5 text-sm font-normal outline-none focus:border-[#12ad3c]";
-export const primaryButton = "w-full rounded-full bg-[#12ad3c] py-3.5 text-sm font-bold text-white hover:bg-[#0e9433] disabled:opacity-40";
+export const inputClass = "mt-2 w-full rounded-xl border bg-slate-100 px-4 py-3.5 text-sm font-normal outline-none focus:border-[#12ad3c]";
+export const primaryButton = "rounded-full bg-[#12ad3c] py-3.5 text-sm font-bold text-white hover:bg-[#0e9433] disabled:opacity-40";
 
 export function Field({ label, ...props }: { label: string } & React.ComponentProps<"input">) {
   return (

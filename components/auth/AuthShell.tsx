@@ -1,6 +1,16 @@
 import Image from "next/image";
 import PageShell from "@/components/layout/PageShell";
 
+// Positions are measured from the centre of the page (the card is centred too),
+// so the shapes keep their distance from the card on every screen width.
+// Full class names are written out so Tailwind can detect them.
+const shapes = [
+  { src: "/assets/shapes/cloud-blue.svg", position: "top-[295px] -ml-[545px] w-[135px]" },
+  { src: "/assets/shapes/heart-green.svg", position: "top-[181px] ml-[323px] w-[90px]" },
+  { src: "/assets/shapes/diamond-yellow.svg", position: "top-[514px] -ml-[412px] w-[60px]" },
+  { src: "/assets/shapes/flower-orange.svg", position: "top-[619px] ml-[380px] w-[76px]" },
+];
+
 export default function AuthShell({
   title,
   children,
@@ -22,6 +32,16 @@ export default function AuthShell({
           height={900}
           className="pointer-events-none absolute inset-0 -z-10 hidden h-full w-full md:block"
         />
+        {shapes.map(({ src, position }) => (
+          <Image
+            key={src}
+            src={src}
+            alt=""
+            width={140}
+            height={140}
+            className={`pointer-events-none absolute left-1/2 -z-10 hidden h-auto md:block ${position}`}
+          />
+        ))}
         <Image
           src="/assets/mascots.png"
           alt=""

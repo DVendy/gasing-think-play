@@ -39,7 +39,7 @@ export default function RegisterForm() {
         <span>Saya setuju dengan <a href="#" className="font-semibold text-[#12ad3c]">Syarat Layanan</a> dan <a href="#" className="font-semibold text-[#12ad3c]">Kebijakan Privasi</a> Gasing Think &amp; Play.</span>
       </label>
       {error && <p role="alert" className="text-sm text-orange-600">{error}</p>}
-      <button type="submit" disabled={!valid} className={primaryButton}>Daftar</button>
+      <button type="submit" disabled={!valid} className={`${primaryButton} w-full`}>Daftar</button>
       <p className="text-center text-xs text-slate-500">Sudah punya akun? <Link href="/login" className="font-bold text-[#12ad3c] underline">Masuk</Link></p>
     </form>
   );
