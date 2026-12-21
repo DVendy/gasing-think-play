@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 const socials = [
-  { name: "Instagram", icon: "ig", href: "#" },
-  { name: "WhatsApp", icon: "wa", href: "#" },
-  { name: "YouTube", icon: "yt", href: "#" },
+  { name: "Instagram", icon: "ig", href: "https://www.instagram.com/gasingthinkandplay/" },
+  { name: "WhatsApp", icon: "wa", href: "https://wa.me/62881024328164" },
+  { name: "YouTube", icon: "yt", href: "https://www.youtube.com/@gasingacademy" },
 ];
 const partners = [
   { name: "Gasing Academy Press", file: "press.svg" },
@@ -32,7 +32,7 @@ export default function Footer() {
         <div className="relative flex flex-col items-center gap-6">
           <div className="flex items-center gap-5 opacity-80">
             {socials.map((s) => (
-              <a key={s.name} href={s.href} aria-label={s.name}>
+              <a key={s.name} href={s.href} aria-label={s.name} target="_blank">
                 <Image
                   src={`/assets/footer/${s.icon}.png`}
                   alt=""
