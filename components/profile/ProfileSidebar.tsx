@@ -6,10 +6,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, type Account } from "@/lib/auth-store";
 
-export default function ProfileSidebar({ user }: { user: Account }) {
+export default function ProfileSidebar({ user, active }: { user: Account; active: "profile" | "address" }) {
   const router = useRouter();
   const logout = useAuth((s) => s.logout);
-  const item = "block rounded-lg px-4 py-3 text-sm font-semibold hover:bg-slate-100";
+  const item = (on: boolean) => `block rounded-lg px-4 py-3 text-sm font-semibold ${on ? "bg-[#141834] text-white" : "hover:bg-slate-100"}`;
 
   return (
     <aside className="space-y-4">
@@ -22,9 +22,9 @@ export default function ProfileSidebar({ user }: { user: Account }) {
           </div>
         </div>
         <nav className="space-y-1 p-3">
-          <Link href="/profile" aria-current="page" className="block rounded-lg bg-[#141834] px-4 py-3 text-sm font-semibold text-white">Profil</Link>
-          <a href="#" className={item}>Alamat</a>
-          <a href="#" className={item}>Pesanan Saya</a>
+          <Link href="/profile" aria-current={active === "profile" ? "page" : undefined} className={item(active === "profile")}>Profil</Link>
+          <Link href="/profile/address" aria-current={active === "address" ? "page" : undefined} className={item(active === "address")}>Alamat</Link>
+          <a href="#" className={item(false)}>Pesanan Saya</a>
         </nav>
       </div>
       <button type="button" onClick={() => { logout(); router.push("/login"); }} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 p-6 text-sm font-semibold text-orange-600">

@@ -1,0 +1,39 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useCurrentUser, useHydrated, type Account } from "@/lib/auth-store";
+import ProfileSidebar from "./ProfileSidebar";
+
+type Props = {
+  active: "profile" | "address";
+  title: string;
+  action?: React.ReactNode;
+  children: (user: Account) => React.ReactNode;
+};
+
+/** Shared by every profile sub-page: auth guard, sidebar and page heading */
+export default function ProfileLayout({ active, title, action, children }: Props) {
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const user = useCurrentUser();
+
+  useEffect(() => {
+    if (hydrated && !user) router.replace("/login");
+  }, [hydrated, user, router]);
+
+  if (!hydrated || !user) return <div className="min-h-96" />;
+
+  return (
+    <div className="mx-auto grid max-w-[1184px] items-start gap-8 px-6 pt-10 md:grid-cols-[17rem_1fr]">
+      <ProfileSidebar user={user} active={active} />
+      <div className="min-w-0">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-3xl font-bold">{title}</h1>
+          {action}
+        </div>
+        {children(user)}
+      </div>
+    </div>
+  );
+}
