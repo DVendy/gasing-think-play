@@ -65,9 +65,8 @@ export default function Cart() {
           <strong className="text-base">{formatRupiah(total)}</strong>
         </p>
         {count ? (
-          // WIP
           <Link
-            href="#"
+            href="/checkout"
             className="block w-full rounded-full bg-[#12ad3c] py-3 text-center text-sm font-bold text-white"
           >
             Beli

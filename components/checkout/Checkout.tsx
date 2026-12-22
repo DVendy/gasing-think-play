@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Ticket, X } from "lucide-react";
 import { initialCartItems } from "@/components/cart/Cart";
@@ -45,6 +46,7 @@ function LocationSelect({ value, onChange, options, placeholder, disabled }: { v
 }
 
 export default function Checkout() {
+  const router = useRouter();
   const addresses = useMyAddresses();
   const [selectedAddressId, setSelectedAddressId] = useState("");
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
@@ -385,6 +387,13 @@ export default function Checkout() {
         <button
           type="button"
           disabled={!items.length}
+          onClick={() =>
+            router.push(
+              paymentMethod === "qris"
+                ? "/payment?method=qris"
+                : `/payment?method=va&bank=${bankId}`,
+            )
+          }
           className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white disabled:opacity-40"
         >
           Bayar Sekarang

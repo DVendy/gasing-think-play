@@ -82,10 +82,9 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
             </Link>
           ) : (
             <>
-              {/* WIP */}
-              <Link href="#">Masuk</Link>
+              <Link href="/login">Masuk</Link>
               <Link
-                href="#"
+                href="/register"
                 className="rounded-full bg-[#12ad3c] px-5 py-2.5 text-white hover:bg-[#0e9433]"
               >
                 Daftar
