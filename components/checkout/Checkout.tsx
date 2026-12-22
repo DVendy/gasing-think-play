@@ -9,6 +9,7 @@ import { initialCartItems } from "@/components/cart/Cart";
 import QuantityStepper from "@/components/cart/QuantityStepper";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { formatAddress, useMyAddresses } from "@/lib/address-store";
+import { useCurrentUser, useHydrated } from "@/lib/auth-store";
 import { dummyVouchers, shippingOptions, vaBanks } from "@/lib/checkout";
 import { findCity, findProvince, provinces } from "@/lib/locations";
 import { formatRupiah } from "@/lib/products";
@@ -47,9 +48,16 @@ function LocationSelect({ value, onChange, options, placeholder, disabled }: { v
 
 export default function Checkout() {
   const router = useRouter();
+  const hydrated = useHydrated();
+  const user = useCurrentUser();
   const addresses = useMyAddresses();
   const [selectedAddressId, setSelectedAddressId] = useState("");
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
+
+  const [contact, setContact] = useState({
+    email: "",
+    whatsapp: "",
+  });
 
   const [form, setForm] = useState({
     recipient: "",
@@ -93,6 +101,34 @@ export default function Checkout() {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
       <div className="space-y-6">
+        {hydrated && !user && (
+          <section className={card}>
+            <h2 className="mb-4 text-lg font-bold">Kontak</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className={fieldLabel}>
+                Email
+                <input
+                  type="email"
+                  placeholder="nama@email.com"
+                  className={input}
+                  value={contact.email}
+                  onChange={(e) => setContact({ ...contact, email: e.target.value })}
+                />
+              </label>
+              <label className={fieldLabel}>
+                Nomor WhatsApp
+                <input
+                  type="tel"
+                  placeholder="08..."
+                  className={input}
+                  value={contact.whatsapp}
+                  onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })}
+                />
+              </label>
+            </div>
+          </section>
+        )}
+
         <section className={card}>
           <div className="mb-4 flex items-center justify-between gap-4">
             <h2 className="text-lg font-bold">Alamat Pengiriman</h2>

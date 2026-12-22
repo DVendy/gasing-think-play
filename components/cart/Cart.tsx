@@ -1,11 +1,20 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { BadgeCheck, Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useCurrentUser, useHydrated } from "@/lib/auth-store";
 import { formatRupiah, products } from "@/lib/products";
 import QuantityStepper from "./QuantityStepper";
+
+const memberPerks = [
+  "Kumpulkan poin & dapatkan voucher eksklusif",
+  "Proses pemesanan lebih praktis dengan menyimpan alamat",
+  "Akses riwayat pembelian",
+];
 
 export const initialCartItems = [1, 2, 9, 99, 1, 1].map((qty, i) => ({
   ...products[i],
@@ -14,7 +23,11 @@ export const initialCartItems = [1, 2, 9, 99, 1, 1].map((qty, i) => ({
 }));
 
 export default function Cart() {
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const user = useCurrentUser();
   const [items, setItems] = useState(initialCartItems);
+  const [showCheckoutDialog, setShowCheckoutDialog] = useState(false);
   const chosen = items.filter((i) => i.selected);
   const count = chosen.reduce((n, i) => n + i.qty, 0);
   const total = chosen.reduce((n, i) => n + i.qty * i.price, 0);
@@ -64,23 +77,64 @@ export default function Cart() {
           Subtotal ({count} barang){" "}
           <strong className="text-base">{formatRupiah(total)}</strong>
         </p>
-        {count ? (
-          <Link
-            href="/checkout"
-            className="block w-full rounded-full bg-[#12ad3c] py-3 text-center text-sm font-bold text-white"
-          >
-            Beli
-          </Link>
-        ) : (
-          <button
-            type="button"
-            disabled
-            className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white opacity-40"
-          >
-            Beli
-          </button>
-        )}
+        <button
+          type="button"
+          disabled={!count}
+          onClick={() => {
+            if (hydrated && user) router.push("/checkout");
+            else setShowCheckoutDialog(true);
+          }}
+          className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white disabled:opacity-40"
+        >
+          Beli
+        </button>
       </aside>
+
+      <Dialog open={showCheckoutDialog} onOpenChange={setShowCheckoutDialog}>
+        <DialogContent className="rounded-3xl p-8 sm:max-w-lg!">
+          <DialogTitle className="text-2xl font-bold text-slate-900">
+            Lanjut ke Pembayaran
+          </DialogTitle>
+          <div className="mt-2 space-y-3">
+            <p className="text-sm font-bold text-slate-900">
+              Dapatkan keuntungan eksklusif dengan menjadi member:
+            </p>
+            <ul className="space-y-2.5 text-sm text-slate-600">
+              {memberPerks.map((perk) => (
+                <li key={perk} className="flex items-center gap-2.5">
+                  <BadgeCheck className="size-5 shrink-0 text-[#12ad3c]" />
+                  <span>{perk}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-4 space-y-3">
+            <Link
+              href="/checkout"
+              className="block w-full rounded-full bg-[#12ad3c] py-3 text-center text-sm font-bold text-white hover:bg-[#0e9433]"
+            >
+              Lanjut Sebagai Tamu
+            </Link>
+            <Link
+              href="/login"
+              className="block w-full rounded-full border border-[#12ad3c] py-3 text-center text-sm font-bold text-[#12ad3c] hover:bg-[#f4fbf6]"
+            >
+              Masuk
+            </Link>
+          </div>
+          <div className="my-2 flex items-center gap-3 text-xs text-slate-400">
+            <span className="h-px flex-1 bg-slate-200" />
+            <span>atau</span>
+            <span className="h-px flex-1 bg-slate-200" />
+          </div>
+          <Link
+            href="/register"
+            className="block text-center text-sm font-bold text-[#12ad3c] underline underline-offset-4 hover:text-[#0e9433]"
+          >
+            Daftar Jadi Member
+          </Link>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
