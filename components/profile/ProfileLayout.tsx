@@ -6,7 +6,7 @@ import { useCurrentUser, useHydrated, type Account } from "@/lib/auth-store";
 import ProfileSidebar from "./ProfileSidebar";
 
 type Props = {
-  active: "profile" | "address";
+  active: "profile" | "address" | "orders";
   title: string;
   action?: React.ReactNode;
   children: (user: Account) => React.ReactNode;
