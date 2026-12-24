@@ -4,6 +4,7 @@ import { vaBanks } from "@/lib/checkout";
 import { formatRupiah } from "@/lib/products";
 import { Check, Copy } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -116,7 +117,7 @@ export default function PaymentView() {
           initialSeconds={method === "qris" ? 30 * 60 - 1 : 24 * 3600 - 1}
         />
         <div
-          className="rounded-xl bg-white p-8"
+          className="rounded-xl bg-white p-8 flex flex-col"
           style={{
             border: "1px solid var(--Stroke-Light-Grey, #DCDDE6)",
           }}
@@ -188,12 +189,12 @@ export default function PaymentView() {
             </span>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href={'/profile/orders'}
             className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white hover:bg-[#0e9433]"
           >
             Cek Status Order
-          </button>
+          </Link>
         </div>
       </div>
     </div>
