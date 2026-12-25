@@ -23,7 +23,7 @@ export default function PhotoCarousel() {
           Mengubah matematika yang<br />menakutkan menjadi <em className="font-serif font-semibold">Menyenangkan!</em>
         </h2>
       </div>
-      <div className="mx-auto mt-14 max-w-[1184px] px-6">
+      <div className="mx-auto mt-14 max-w-[1560px] px-6">
         <div ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]">
           {photos.map((p) => (
             <div key={p.file} style={{ flexGrow: p.width, flexBasis: p.width }} className="relative h-72 min-w-60 snap-start overflow-hidden rounded-xl lg:min-w-0">

@@ -18,7 +18,7 @@ export default function ProfileForm({ user }: { user: Account }) {
 
   return (
     <form
-      className="space-y-5 rounded-2xl border border-slate-200 p-8"
+      className="space-y-5 rounded-2xl border border-slate-200 p-8 max-w-[876px]"
       onSubmit={(e) => {
         e.preventDefault();
         updateProfile({ name: name.trim(), whatsapp: whatsapp.trim() });

@@ -23,6 +23,7 @@ import {
   type Order,
 } from "@/lib/orders";
 import { formatRupiah } from "@/lib/products";
+import { trackingHref } from "@/lib/tracking";
 
 const box = "rounded-2xl border border-slate-200";
 const side =
@@ -224,21 +225,24 @@ export default function OrderDetailDialog({
                 {order.status === "pending_payment" && (
                   <Link
                     href={paymentHref(order)}
+                    onClick={onClose}
                     className={`${side} border-[#12ad3c] bg-[#12ad3c] text-white`}
                   >
                     <Wallet className="size-4" /> Bayar Sekarang
                   </Link>
                 )}
-                {order.status === "shipped" && (
-                  <a
-                    href="#"
+                {order.status === "shipped" && order.shipping.trackingNumber && (
+                  <Link
+                    href={trackingHref(order.shipping.trackingNumber)}
+                    onClick={onClose}
                     className={`${side} border-[#12ad3c] bg-[#12ad3c] text-white`}
                   >
                     <Truck className="size-4" /> Lacak Paket
-                  </a>
+                  </Link>
                 )}
                 <Link
                   href={`/katalog/${order.items[0].productId}`}
+                  onClick={onClose}
                   className={sideOutline}
                 >
                   <Repeat className="size-4" /> Beli Lagi

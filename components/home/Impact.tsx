@@ -18,7 +18,7 @@ export default function Impact() {
         height={480}
         className="pointer-events-none absolute bottom-33 left-1/2 w-[1920px] max-w-none -translate-x-1/2"
       />
-      <div className="relative mx-auto max-w-[1184px] px-6">
+      <div className="relative mx-auto max-w-[1560px] px-6">
         <h2 className="w-fit text-center text-3xl leading-normal md:text-4xl">
           Teruji lebih dari{" "}
           <em className="font-serif text-4xl text-[#b7c8ff]">

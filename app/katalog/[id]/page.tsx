@@ -48,7 +48,7 @@ async function ProductDetail({ params }: Props) {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1184px] px-6 pt-6">
+      <div className="mx-auto max-w-[1560px] px-6 pt-6">
         <div className="grid items-start gap-12 lg:grid-cols-[3fr_2fr]">
           <div className="order-2 min-w-0 lg:order-1">
             <div className="grid grid-cols-2 gap-3">

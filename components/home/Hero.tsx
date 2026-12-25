@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function Hero() {
   return (
     <section className="relative bg-[#fdf9f2]">
-      <div className="mx-auto grid max-w-[1184px] px-6 lg:grid-cols-[1.6fr_1fr]">
+      <div className="mx-auto grid max-w-[1560px] px-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="pt-16">
           <figure className="relative">
             <span aria-hidden className="font-serif absolute -top-14 -left-8 text-[14rem] leading-none text-slate-200/70">“</span>

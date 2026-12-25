@@ -22,7 +22,7 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
     <header
       className={`${pathname !== "/" ? "sticky top-0 z-40 " : ""}${["/", "/login", "/register"].includes(pathname) ? "bg-[#fdf9f2]" : pathname === "/checkout" ? "bg-[#F8F9FF]" : "bg-white"}`}
     >
-      <div className="mx-auto flex max-w-[1184px] flex-wrap items-center justify-between gap-y-4 px-6 py-4">
+      <div className="mx-auto flex max-w-[1560px] flex-wrap items-center justify-between gap-y-4 px-6 py-4">
         <Link href="/" className="flex items-center gap-3 font-bold uppercase">
           <Image
             src="/assets/logo-gasing-think-play.png"

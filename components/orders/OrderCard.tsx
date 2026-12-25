@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatDate, headline, orderTotal, paymentHref, statusMeta, type Order } from "@/lib/orders";
 import { formatRupiah } from "@/lib/products";
+import { trackingHref } from "@/lib/tracking";
 
 const MAX_ITEMS = 3;
 const btn = "block w-full rounded-full border px-6 py-2.5 text-center text-sm font-bold";
@@ -60,7 +61,7 @@ export default function OrderCard({ order, onView }: { order: Order; onView: () 
 
         <div className="space-y-3 self-start">
           {order.status === "pending_payment" && <Link href={paymentHref(order)} className={solid}>Bayar Sekarang</Link>}
-          {order.status === "shipped" && <a href="#" className={solid}>Lacak Paket</a>}
+          {order.status === "shipped" && order.shipping.trackingNumber && <Link href={trackingHref(order.shipping.trackingNumber)} className={solid}>Lacak Paket</Link>}
           <button type="button" onClick={onView} className={outline}>Lihat Pesanan</button>
           {order.status === "pending_payment" && <a href="#" className={`${btn} border-orange-500 text-orange-600 hover:bg-orange-50`}>Batalkan Pesanan</a>}
         </div>

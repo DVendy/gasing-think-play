@@ -56,7 +56,7 @@ export default function Catalog() {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1184px] items-start gap-6 px-6 pt-6 md:grid-cols-[13rem_1fr]">
+    <div className="mx-auto grid max-w-[1560px] items-start gap-6 px-6 pt-6 md:grid-cols-[13rem_1fr]">
       <aside className="rounded-2xl bg-slate-50 p-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold">Filter</h2>

@@ -13,7 +13,7 @@ export default function CatalogPage() {
           height={150}
           className="absolute top-0 right-0 hidden h-full w-auto md:block"
         />
-        <h1 className="relative mx-auto max-w-[1184px] px-6 text-3xl">
+        <h1 className="relative mx-auto max-w-[1560px] px-6 text-3xl">
           <span className="block">
             Jelajahi <strong>Produk Edukasi</strong> yang
           </span>
