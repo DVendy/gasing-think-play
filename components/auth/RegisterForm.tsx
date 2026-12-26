@@ -36,7 +36,7 @@ export default function RegisterForm() {
       <PasswordRules value={form.password} />
       <label className="flex items-start gap-3 text-xs">
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-4 accent-[#12ad3c]" />
-        <span>Saya setuju dengan <a href="#" className="font-semibold text-[#12ad3c]">Syarat Layanan</a> dan <a href="#" className="font-semibold text-[#12ad3c]">Kebijakan Privasi</a> Gasing Think &amp; Play.</span>
+        <span>Saya setuju dengan <Link href="/terms-of-service" target="_blank" className="font-semibold text-[#12ad3c]">Syarat Layanan</Link> dan <Link href="/privacy-policy" target="_blank" className="font-semibold text-[#12ad3c]">Kebijakan Privasi</Link> Gasing Think &amp; Play.</span>
       </label>
       {error && <p role="alert" className="text-sm text-orange-600">{error}</p>}
       <button type="submit" disabled={!valid} className={`${primaryButton} w-full`}>Daftar</button>

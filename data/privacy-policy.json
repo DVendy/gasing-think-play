@@ -1,0 +1,23 @@
+{
+  "hero": { "tone": "navy", "lines": ["Kebijakan", "**Privasi** Kami"] },
+  "meta": "**Berlaku sejak:** [TANGGAL BERLAKU] · **Versi:** 1.0",
+  "intro": "Kebijakan Privasi ini menjelaskan bagaimana [NAMA PT] mengumpulkan, menggunakan, dan melindungi data pribadi Anda saat menggunakan situs [ALAMAT SITUS].",
+  "sections": [
+    {
+      "heading": "1. Tentang Kami",
+      "blocks": [
+        { "type": "p", "text": "Gasing Think & Play dimiliki dan dikelola oleh [NAMA PT], beralamat di [ALAMAT LENGKAP]. Kami bertindak sebagai pengendali data pribadi Anda." }
+      ]
+    },
+    {
+      "heading": "2. Data yang Kami Kumpulkan",
+      "blocks": [
+        { "type": "ul", "items": [
+          "**Data akun:** nama lengkap, email, nomor WhatsApp, dan kata sandi.",
+          "**Data pesanan:** alamat pengiriman, produk yang dibeli, dan riwayat pembayaran.",
+          "**Data penggunaan:** informasi perangkat dan halaman yang Anda kunjungi."
+        ] }
+      ]
+    }
+  ]
+}

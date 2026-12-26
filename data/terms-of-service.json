@@ -1,0 +1,46 @@
+{
+  "hero": { "tone": "green", "lines": ["Syarat & Ketentuan", "**Penggunaan**"] },
+  "meta": "**Berlaku sejak:** [TANGGAL BERLAKU] · **Versi:** 1.0",
+  "intro": "Syarat dan Ketentuan ini adalah perjanjian antara Anda dan [NAMA PT] atas penggunaan situs [ALAMAT SITUS] dan pembelian produk di dalamnya. Mohon baca seluruhnya sebelum mendaftar atau berbelanja.",
+  "sections": [
+    {
+      "heading": "1. Tentang Kami",
+      "blocks": [
+        { "type": "p", "text": "Gasing Think & Play dimiliki dan dikelola oleh [NAMA PT], beralamat di [ALAMAT LENGKAP]. Seluruh Produk di Situs dijual langsung oleh kami." }
+      ]
+    },
+    {
+      "heading": "2. Definisi",
+      "blocks": [
+        { "type": "ul", "items": [
+          "**Kami:** [NAMA PT], pemilik dan pengelola Gasing Think & Play.",
+          "**Anda:** orang atau lembaga yang mengunjungi Situs, mendaftarkan Akun, atau membeli Produk.",
+          "**Situs:** [ALAMAT SITUS] beserta seluruh halaman dan fiturnya. **Akun** adalah akun anggota di Situs.",
+          "**Produk:** buku pendidikan, perangkat ajar, mainan, dan barang lain yang dijual di Situs.",
+          "**Pesanan:** permintaan pembelian Produk.",
+          "**Pesanan Lembaga** adalah pembelian dalam jumlah besar oleh sekolah, yayasan, instansi, atau badan usaha.",
+          "**Hari Kerja:** Senin sampai Jumat, kecuali hari libur nasional dan cuti bersama."
+        ] }
+      ]
+    },
+    {
+      "heading": "3. Persetujuan Anda",
+      "blocks": [
+        { "type": "p", "text": "3.1 Anda menyetujui Syarat dan Ketentuan ini dengan mencentang kotak persetujuan saat mendaftarkan Akun atau saat menyelesaikan Pesanan. Pembelian tanpa Akun juga memerlukan persetujuan ini." },
+        { "type": "p", "text": "3.2 Pada saat yang sama, Anda menyatakan telah membaca Kebijakan Privasi. Pemrosesan data yang memerlukan persetujuan khusus, seperti pengiriman promosi, kami mintakan secara terpisah. Menolak promosi tidak menghalangi Anda mendaftar atau berbelanja." }
+      ]
+    },
+    {
+      "heading": "4. Syarat Pengguna dan Akun",
+      "blocks": [
+        { "type": "p", "text": "4.1 Akun dan Pesanan hanya dapat dibuat oleh orang yang berusia paling rendah 18 (delapan belas) tahun atau sudah menikah, dan cakap menurut hukum untuk membuat perjanjian." },
+        { "type": "p", "text": "4.2 Anda bertanggung jawab untuk:" },
+        { "type": "ul", "items": [
+          "memberikan data yang benar dan memperbaruinya bila berubah;",
+          "menjaga kerahasiaan kata sandi dan kode verifikasi; dan",
+          "segera memberi tahu kami jika Akun digunakan tanpa izin Anda."
+        ] }
+      ]
+    }
+  ]
+}

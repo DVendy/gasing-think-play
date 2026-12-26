@@ -1,0 +1,50 @@
+{
+  "hero": { "tone": "orange", "lines": ["Ada pertanyaan?", "Kami siap **membantumu**"] },
+  "searchPlaceholder": "Cari pertanyaan",
+  "contact": { "title": "Belum menemukan jawabannya?", "text": "Hubungi tim kami lewat halaman Kontak Kami.", "button": "Kontak Kami" },
+  "categories": [
+    {
+      "id": "pemesanan",
+      "title": "Pemesanan",
+      "items": [
+        { "q": "Bagaimana cara memesan buku di Gasing Think & Play?", "a": "Pilih produk di halaman Katalog, klik tombol keranjang, lalu lanjut ke Checkout. Isi alamat pengiriman, pilih metode pengiriman dan pembayaran, kemudian selesaikan pembayaran sebelum batas waktu yang tertera." },
+        { "q": "Apakah saya harus membuat akun untuk berbelanja?", "a": "Ya. Akun diperlukan agar pesanan, alamat, dan riwayat pembelianmu tersimpan dan mudah dilacak." },
+        { "q": "Bisakah saya mengubah atau membatalkan pesanan?", "a": "Pesanan yang belum dibayar dapat dibatalkan dari halaman Pesanan Saya. Untuk pesanan yang sudah dibayar, silakan hubungi kami lewat halaman Kontak Kami." },
+        { "q": "Apakah ada pemesanan dalam jumlah besar untuk sekolah?", "a": "Ada. Hubungi kami lewat halaman Kontak Kami untuk mendapatkan penawaran harga spesial." }
+      ]
+    },
+    {
+      "id": "pembayaran",
+      "title": "Pembayaran",
+      "items": [
+        { "q": "Metode pembayaran apa saja yang tersedia?", "a": "Kamu dapat membayar dengan Virtual Account bank atau QRIS. Metode yang tersedia ditampilkan di halaman Checkout." },
+        { "q": "Berapa lama batas waktu pembayaran?", "a": "Batas waktu pembayaran tertera di halaman pembayaran dan di detail pesananmu. Pesanan yang tidak dibayar sampai batas waktu akan dibatalkan otomatis." },
+        { "q": "Saya sudah membayar tetapi status belum berubah, bagaimana?", "a": "Verifikasi pembayaran biasanya berjalan otomatis dalam beberapa menit. Jika status belum berubah, hubungi kami dengan menyertakan nomor pesanan dan bukti pembayaran." }
+      ]
+    },
+    {
+      "id": "pengiriman",
+      "title": "Pengiriman",
+      "items": [
+        { "q": "Berapa lama pesanan sampai?", "a": "Estimasi tiba ditampilkan di halaman Pesanan Saya dan bergantung pada kurir serta alamat tujuan." },
+        { "q": "Bagaimana cara melacak pesanan?", "a": "Buka Pesanan Saya, lalu klik Lacak Paket pada pesanan yang sedang dikirim. Kamu juga bisa memasukkan nomor resi di halaman pelacakan." }
+      ]
+    },
+    {
+      "id": "produk",
+      "title": "Produk & buku",
+      "items": [
+        { "q": "Bagaimana memilih buku yang sesuai usia anak?", "a": "Gunakan filter Umur di halaman Katalog. Setiap produk juga mencantumkan kelompok pembaca di bagian Spesifikasi." },
+        { "q": "Apakah tersedia paket bundling?", "a": "Informasi paket bundling akan diumumkan di halaman Katalog. Untuk kebutuhan khusus, hubungi kami." }
+      ]
+    },
+    {
+      "id": "akun",
+      "title": "Akun & keamanan",
+      "items": [
+        { "q": "Saya lupa kata sandi, apa yang harus dilakukan?", "a": "Klik Lupa kata sandi? di halaman Masuk dan ikuti petunjuk yang diberikan." },
+        { "q": "Bagaimana data pribadi saya digunakan?", "a": "Data pribadimu hanya digunakan untuk memproses pesanan dan layanan kami. Selengkapnya ada di halaman Kebijakan Privasi." }
+      ]
+    }
+  ]
+}
