@@ -5,10 +5,12 @@ export default function PageShell({
   children,
   bgColor,
   variant = "default",
+  darkFooter = false,
 }: {
   children: React.ReactNode;
   bgColor?: string;
   variant?: "default" | "v2";
+  darkFooter?: boolean;
 }) {
   return (
     <div
@@ -21,7 +23,7 @@ export default function PageShell({
       >
         {children}
       </main>
-      <Footer />
+      <Footer dark={darkFooter} />
     </div>
   );
 }

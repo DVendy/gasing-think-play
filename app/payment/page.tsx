@@ -4,7 +4,7 @@ import PaymentView from "@/components/payment/PaymentView";
 
 export default function PaymentPage() {
   return (
-    <PageShell>
+    <PageShell darkFooter>
       <Suspense
         fallback={
           <div className="mx-auto max-w-xl px-6 pt-12 pb-24 text-center">

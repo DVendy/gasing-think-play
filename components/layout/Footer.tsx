@@ -25,12 +25,14 @@ const legal = [
   { label: "Terms of Service", href: "/terms-of-service" },
 ];
 
-export default function Footer() {
+export default function Footer({ dark = false }: { dark?: boolean }) {
+  const assetSuffix = dark ? "-dark" : "";
+
   return (
     <footer
-      className="relative z-10 -mt-16 md:-mt-75 pt-40 pb-6"
+      className={`relative z-10 -mt-16 pt-40 pb-6 md:-mt-75 ${dark ? "text-white" : "text-slate-700"}`}
       style={{
-        backgroundImage: "url(/assets/footer/bg.png)",
+        backgroundImage: `url(/assets/footer/bg${assetSuffix}.png)`,
         backgroundSize: "cover",
         backgroundPosition: "0% 40%",
         backgroundRepeat: "no-repeat",
@@ -42,7 +44,7 @@ export default function Footer() {
             {socials.map((s) => (
               <a key={s.name} href={s.href} aria-label={s.name} target="_blank">
                 <Image
-                  src={`/assets/footer/${s.icon}.png`}
+                  src={`/assets/footer/${s.icon}${assetSuffix}.png`}
                   alt=""
                   width={22}
                   height={22}
@@ -54,7 +56,7 @@ export default function Footer() {
             {partners.map((p) => (
               <Image
                 key={p.file}
-                src={`/assets/footer/${p.file}`}
+                src={`/assets/footer/${p.file.replace(".", `${assetSuffix}.`)}`}
                 alt={p.name}
                 width={110}
                 height={52}
@@ -62,7 +64,7 @@ export default function Footer() {
               />
             ))}
           </div>
-          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-600">
+          <div className={`flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs ${dark ? "text-white" : "text-slate-600"}`}>
             <p>© 2026 Gasing Think &amp; Play. All Rights Reserved.</p>
             {legal.map((l) => (
               <Link key={l.label} href={l.href} className="hover:underline">
