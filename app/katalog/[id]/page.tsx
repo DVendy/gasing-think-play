@@ -18,7 +18,7 @@ const images = [
   "page-6",
 ];
 const intro =
-  "Matematika selama ini telah menjadi mata pelajaran yang ditakuti banyak siswa. Modul pembelajaran matematika GASING ini disusun untuk memberi bimbingan pada orang tua atau pendidik bagaimana mengajar berhitung dengan Gampang, Asyik, dan Menyenangkan.";
+  "Matematika selama ini telah menjadi mata pelajaran yang ditakuti banyak siswa. Siswa kesulitan ketika mengerjakan soal-soal matematika karena lemahnya kemampuan konsep matematika mereka. Untuk itu diperlukan suatu cara agar siswa tertarik dengan matematika dan dapat belajar matematika dengan mudah. Modul pembelajaran matematika GASING ini disusun untuk memberi bimbingan pada orangtua atau pendidik bagaimana mengajar berhitung GASING yang meliputi materi dasar dalam matematika, yaitu penjumlahan, perkalian, pengurangan dan pembagian. Penjelasan dalam buku ini menggunakan contoh contoh yang konkret dengan alat peraga, sehingga akan mampu menguatkan kemampuan literasi numerasi bagi siswa.";
 
 type Props = { params: Promise<{ id: string }> };
 

@@ -4,6 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { ages, categories, products, subcategories } from "@/lib/products";
 import ProductCard from "./ProductCard";
 import { ChevronDown } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const sorts = {
   recommended: "Rekomendasi",
@@ -27,12 +34,12 @@ function Check({
   onChange: () => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-sm">
+    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-base">
       <input
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="size-4 accent-[#12ad3c]"
+        className="size-4 accent-[#12ad3c] shrink-0"
       />
       {label}
     </label>
@@ -83,13 +90,13 @@ export default function Catalog() {
   };
 
   return (
-    <div className="mx-auto grid w-full max-w-[1920px] items-start gap-6 px-32 pt-6 md:grid-cols-[13rem_1fr]">
+    <div className="mx-auto grid w-full max-w-[1920px] items-start gap-6 px-32 pt-6 md:grid-cols-[18rem_1fr]">
       <aside className="rounded-2xl bg-slate-50 p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Filter</h2>
+          <h2 className="text-2xl">Filter</h2>
           <button
             type="button"
-            className="text-xs font-bold text-orange-500 underline"
+            className="text-sm font-bold text-orange-500 underline"
             onClick={() =>
               update(() => {
                 setCats([]);
@@ -102,7 +109,7 @@ export default function Catalog() {
             Hapus Filter
           </button>
         </div>
-        <h3 className="mt-4 text-sm font-bold">Kategori</h3>
+        <h3 className="mt-4 text-lg font-semibold">Kategori</h3>
         {categories.map((c) => (
           <div key={c}>
             <div className="flex items-center justify-between">
@@ -117,7 +124,7 @@ export default function Catalog() {
                   aria-label="Subkategori"
                   aria-expanded={expanded}
                   onClick={() => setExpanded(!expanded)}
-                  className={`cursor-pointer ${expanded ? "rotate-180" : ""}`}
+                  className={`${expanded ? "rotate-180" : ""}`}
                 >
                   <ChevronDown className="size-5"/>
                 </button>
@@ -137,7 +144,7 @@ export default function Catalog() {
             )}
           </div>
         ))}
-        <h3 className="mt-4 text-sm font-bold">Umur</h3>
+        <h3 className="mt-4 text-lg font-semibold">Umur</h3>
         {ages.map((a) => (
           <Check
             key={a}
@@ -158,18 +165,34 @@ export default function Catalog() {
             aria-label="Cari Produk"
             className="w-full max-w-xs rounded-full bg-slate-100 px-4 py-2 text-sm"
           />
-          <select
+          <Select
             value={sort}
-            onChange={(e) => update(() => setSort(e.target.value as Sort))}
-            aria-label="Urutkan"
-            className="text-sm font-semibold"
+            onValueChange={(value) => {
+              if (value) update(() => setSort(value as Sort));
+            }}
+            items={Object.entries(sorts).map(([value, label]) => ({
+              value,
+              label,
+            }))}
           >
-            {Object.entries(sorts).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              aria-label="Urutkan"
+              className="h-12 gap-4 rounded-full border-slate-200 bg-white text-sm font-semibold [&_svg]:box-content [&_svg]:size-4 [&_svg]:rounded-full [&_svg]:border [&_svg]:border-slate-300 [&_svg]:p-1 [&_svg]:text-[#141832] border-0 cursor-pointer"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end" className="w-60 min-w-60 p-2">
+              {Object.entries(sorts).map(([value, label]) => (
+                <SelectItem
+                  key={value}
+                  value={value}
+                  className="hover:bg-[#12ad3c] hover:text-white! data-[highlighted]:bg-[#12ad3c] data-[highlighted]:text-white! data-[highlighted]:**:text-white! focus:bg-[#12ad3c] focus:text-white! rounded-full pl-4 cursor-pointer"
+                >
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 pb-60">
           {list.slice(0, limit).map((p) => (

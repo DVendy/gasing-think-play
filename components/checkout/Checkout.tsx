@@ -36,7 +36,7 @@ type Option = { value: string; label: string };
 function LocationSelect({ value, onChange, options, placeholder, disabled }: { value: string; onChange: (v: string) => void; options: Option[]; placeholder: string; disabled?: boolean }) {
   return (
     <Select value={value || null} onValueChange={(v) => onChange(v ?? "")} items={options} disabled={disabled}>
-      <SelectTrigger className="mt-2 h-11! w-full rounded-xl border-slate-200 bg-white px-4 text-sm font-normal">
+      <SelectTrigger className="mt-2 h-11! w-full rounded-xl border-slate-200 bg-white px-4 text-sm font-normal cursor-pointer">
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
       <SelectContent>
@@ -242,7 +242,7 @@ export default function Checkout() {
                   key={option.id}
                   type="button"
                   onClick={() => setShippingId(option.id)}
-                  className={`flex w-full items-center justify-between gap-4 rounded-xl border px-4 py-4 text-left transition ${
+                  className={`flex w-full items-center justify-between gap-4 rounded-xl border px-4 py-4 text-left transition-all ${
                     active ? "border-[#12ad3c] bg-[#f4fbf6]" : "border-slate-200 hover:border-slate-300"
                   }`}
                 >
@@ -266,7 +266,7 @@ export default function Checkout() {
             <button
               type="button"
               onClick={() => setPaymentMethod("qris")}
-              className={`flex w-full items-center gap-3 rounded-xl border px-4 py-4 text-left transition ${
+              className={`flex w-full items-center gap-3 rounded-xl border px-4 py-4 text-left transition-all ${
                 paymentMethod === "qris" ? "border-[#12ad3c] bg-[#f4fbf6]" : "border-slate-200 hover:border-slate-300"
               }`}
             >
@@ -303,7 +303,7 @@ export default function Checkout() {
                         key={bank.id}
                         type="button"
                         onClick={() => setBankId(bank.id)}
-                        className={`flex min-w-0 items-center gap-2 overflow-hidden rounded-xl border bg-white px-3 py-3 transition ${
+                        className={`flex min-w-0 items-center gap-2 overflow-hidden rounded-xl border bg-white px-3 py-3 transition-all ${
                           active ? "border-[#12ad3c] ring-1 ring-[#12ad3c]" : "border-slate-200 hover:border-slate-300"
                         }`}
                       >
@@ -430,7 +430,7 @@ export default function Checkout() {
                 : `/payment?method=va&bank=${bankId}`,
             )
           }
-          className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white disabled:opacity-40"
+          className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white disabled:opacity-40 hover:bg-[#0e9433] transition-all"
         >
           Bayar Sekarang
         </button>

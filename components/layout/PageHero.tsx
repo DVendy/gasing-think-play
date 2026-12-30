@@ -12,7 +12,7 @@ const tones: Record<HeroTone, string> = {
 export default function PageHero({ tone, lines }: Hero) {
   return (
     <section className={`${tones[tone]} relative overflow-hidden bg-size-[18px_18px] py-10 text-white`}>
-      <Image src="/assets/catalog/header-shapes.svg" alt="" width={560} height={150} className="absolute top-0 right-0 hidden h-full w-auto md:block" />
+      <Image src="/assets/header-bg-1.svg" alt="" width={560} height={150} className="absolute top-0 right-0 hidden h-full w-auto md:block scale-150" />
       <h1 className="relative mx-auto w-full max-w-[1920px] px-32 text-3xl leading-snug md:text-4xl">
         {lines.map((line) => (
           <span key={line} className="block"><RichText text={line} /></span>

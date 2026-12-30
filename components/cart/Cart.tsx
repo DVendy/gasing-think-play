@@ -84,7 +84,7 @@ export default function Cart() {
             if (hydrated && user) router.push("/checkout");
             else setShowCheckoutDialog(true);
           }}
-          className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white disabled:opacity-40"
+          className="w-full rounded-full bg-[#12ad3c] hover:bg-[#0e9433] transition-all py-3 text-sm font-bold text-white disabled:opacity-40"
         >
           Beli
         </button>
@@ -111,7 +111,7 @@ export default function Cart() {
           <div className="mt-4 space-y-3">
             <Link
               href="/checkout"
-              className="block w-full rounded-full bg-[#12ad3c] py-3 text-center text-sm font-bold text-white hover:bg-[#0e9433]"
+              className="block w-full rounded-full bg-[#12ad3c] py-3 text-center text-sm font-bold text-white hover:bg-[#0e9433] transition-all"
             >
               Lanjut Sebagai Tamu
             </Link>
