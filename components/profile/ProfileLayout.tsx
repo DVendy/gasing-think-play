@@ -35,7 +35,7 @@ export default function ProfileLayout({
   if (!hydrated || !user) return <div className="min-h-96" />;
 
   return (
-    <div className="mx-auto grid w-full max-w-[1560px] items-start gap-8 px-6 pt-10 md:grid-cols-[17rem_1fr]">
+    <div className="mx-auto grid w-full max-w-[1920px] items-start gap-8 px-32 pt-10 md:grid-cols-[17rem_1fr]">
       <ProfileSidebar user={user} active={active} />
       <div className="min-w-0">
         {back && (

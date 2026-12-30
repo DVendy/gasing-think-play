@@ -4,7 +4,7 @@ import PageShell from "@/components/layout/PageShell";
 
 export default function CatalogPage() {
   return (
-    <PageShell>
+    <PageShell variant="v2">
       <section className="relative overflow-hidden bg-[#f66a08] bg-[radial-gradient(#ff8a2b_3px,transparent_3px)] bg-size-[18px_18px] py-8 text-white">
         <Image
           src="/assets/catalog/header-shapes.svg"
@@ -13,7 +13,7 @@ export default function CatalogPage() {
           height={150}
           className="absolute top-0 right-0 hidden h-full w-auto md:block"
         />
-        <h1 className="relative mx-auto max-w-[1560px] px-6 text-3xl">
+        <h1 className="relative mx-auto w-full max-w-[1920px] px-32 text-3xl">
           <span className="block">
             Jelajahi <strong>Produk Edukasi</strong> yang
           </span>

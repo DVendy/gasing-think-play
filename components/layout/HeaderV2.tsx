@@ -73,7 +73,7 @@ export default function HeaderV2({ cartCount = 0 }: { cartCount?: number }) {
               </Link>
               <Link className="btn flex items-center justify-center" href="/register">
                 Daftar
-                <span dangerouslySetInnerHTML={{ __html: popMarkup }} />
+                <span dangerouslySetInnerHTML={{ __html: popMarkup }} className="absolute" />
               </Link>
             </>
           )}

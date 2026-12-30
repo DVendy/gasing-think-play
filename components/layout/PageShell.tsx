@@ -4,9 +4,11 @@ import Header from "./Header";
 export default function PageShell({
   children,
   bgColor,
+  variant = "default",
 }: {
   children: React.ReactNode;
   bgColor?: string;
+  variant?: "default" | "v2";
 }) {
   return (
     <div
@@ -14,11 +16,12 @@ export default function PageShell({
       style={bgColor ? { backgroundColor: bgColor } : undefined}
     >
       <Header cartCount={9} />
-      {/* bottom padding offsets the footer's negative margin */}
-      <main className="flex flex-1 flex-col pb-24 md:pb-80">{children}</main>
-      <div className="mx-auto w-full max-w-[1920px]">
-        <Footer />
-      </div>
+      <main
+        className={`flex flex-1 flex-col ${variant === "v2" ? "" : "pb-24 md:pb-80"}`}
+      >
+        {children}
+      </main>
+      <Footer />
     </div>
   );
 }

@@ -28,7 +28,7 @@ const legal = [
 export default function Footer() {
   return (
     <footer
-      className="relative z-10 -mt-16 md:-mt-75 pt-40 bg-[]"
+      className="relative z-10 -mt-16 md:-mt-75 pt-40 pb-6"
       style={{
         backgroundImage: "url(/assets/footer/bg.png)",
         backgroundSize: "cover",

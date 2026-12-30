@@ -25,7 +25,7 @@ export default function FaqView({ content }: { content: FaqContent }) {
     <PageShell>
       <PageHero {...content.hero} />
       <ShapesBackground>
-        <div className="mx-auto grid max-w-[1560px] items-start gap-8 px-6 pt-12 md:grid-cols-[17rem_1fr]">
+        <div className="mx-auto grid max-w-[1920px] items-start gap-8 px-6 pt-12 md:grid-cols-[17rem_1fr]">
           <nav aria-label="Kategori" className="top-6 rounded-2xl border border-slate-200 bg-white p-6 md:sticky">
             <h2 className="border-b border-slate-200 pb-4 text-lg font-semibold">Kategori</h2>
             <ul className="mt-4 space-y-1">

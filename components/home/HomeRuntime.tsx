@@ -8,20 +8,35 @@ export default function HomeRuntime() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.add("js");
+    const root = document.documentElement;
+    const previousFontSize = root.style.fontSize;
+    let disposed = false;
+    root.classList.add("js");
     const data = document.createElement("script");
     data.src = "/assets/home/data.js";
     data.onload = () => {
+      if (disposed) return;
       const runtime = document.createElement("script");
       runtime.src = "/assets/home/main.js";
       runtime.onload = () => {
-        void document.fonts.ready.then(() => setReady(true));
+        void document.fonts.ready.then(() => {
+          if (!disposed) setReady(true);
+        });
       };
-      runtime.onerror = () => setReady(true);
+      runtime.onerror = () => {
+        if (!disposed) setReady(true);
+      };
       document.body.append(runtime);
     };
-    data.onerror = () => setReady(true);
+    data.onerror = () => {
+      if (!disposed) setReady(true);
+    };
     document.body.append(data);
+
+    return () => {
+      disposed = true;
+      root.style.fontSize = previousFontSize;
+    };
   }, []);
 
   if (ready) return null;

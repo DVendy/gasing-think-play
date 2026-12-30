@@ -27,7 +27,7 @@ export default function LegalDocument({ content }: { content: LegalContent }) {
     <PageShell>
       <PageHero {...content.hero} />
       <ShapesBackground>
-        <article className="mx-auto max-w-[1560px] px-6 pt-12">
+        <article className="mx-auto w-full max-w-[1920px] px-32 pt-12">
           <div className="max-w-3xl space-y-6 text-sm leading-relaxed text-slate-600">
             <div className="space-y-1">
               <p><RichText text={content.meta} /></p>

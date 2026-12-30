@@ -1,8 +1,15 @@
 (() => {
 'use strict';
-// React Strict Mode may load this public script twice during development.
-if (window.__gasingHomeRuntimeStarted) return;
-window.__gasingHomeRuntimeStarted = true;
+const homeRoot = document.querySelector('.homepage');
+if (!homeRoot) return;
+// A duplicate load on the same page should reuse its current layout. A new
+// homepage mount after client navigation gets a fresh runtime instance.
+if (window.__gasingHomeRuntimePage === homeRoot) {
+  window.__gasingHomeReflow?.();
+  return;
+}
+window.__gasingHomeRuntimePage = homeRoot;
+const previousRootFontSize = document.documentElement.style.fontSize;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const html = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -311,12 +318,20 @@ if (foot) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.di
 /* ---------- layout + main loop ---------- */
 let sy = scrollY, lastY = scrollY, sv = 0, start = performance.now(), prev = start, dirty = true;
 const layout = () => {
+  if (!homeRoot.isConnected) {
+    if (window.__gasingHomeRuntimePage === homeRoot) html.style.fontSize = previousRootFontSize;
+    return;
+  }
   measure(); maxScroll = html.scrollHeight - vh;
   trails.forEach(t => t.layout()); layoutBubbles(); layoutLayers(); layoutRiders(); layoutPhotos(); wheel.layout(); dirty = true;
 };
 
 const frame = now => {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+  if (!homeRoot.isConnected) {
+    if (window.__gasingHomeRuntimePage === homeRoot) html.style.fontSize = previousRootFontSize;
+    return;
+  }
   const y = scrollY; sv = mix(sv, dt ? (y - lastY) / dt : 0, .3); lastY = y;
   sy = calm ? y : mix(sy, y, ease(9, dt)); if (Math.abs(sy - y) < .05) sy = y;
   $('.homepage header')?.classList.toggle('stuck', y > 30);
@@ -366,6 +381,7 @@ const frame = now => {
 };
 
 layout();
+window.__gasingHomeReflow = layout;
 $('#hero').classList.add('go');
 let rt; const relayout = () => { clearTimeout(rt); rt = setTimeout(layout, 120); };
 addEventListener('resize', relayout); addEventListener('load', layout); document.fonts?.ready.then(layout);
