@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { useCurrentUser, useHydrated } from "@/lib/auth-store";
+import { useCurrentUser, useHydrated } from "@/lib/auth/store";
 import { formatRupiah, products } from "@/lib/products";
 import QuantityStepper from "./QuantityStepper";
 

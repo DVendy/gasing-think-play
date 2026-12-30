@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { useCurrentUser, useHydrated } from "@/lib/auth-store";
+import { useCurrentUser, useHydrated } from "@/lib/auth/store";
 
 const links = [
   { label: "Beranda", href: "/" },

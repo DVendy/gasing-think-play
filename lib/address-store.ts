@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { useCurrentUser } from "./auth-store";
+import { useCurrentUser } from "./auth/store";
 import { findCity, findDistrict, findProvince } from "./locations";
 
 export type Address = {

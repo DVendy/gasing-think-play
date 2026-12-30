@@ -1,6 +1,7 @@
 "use client";
 
-import { useCurrentUser, useHydrated, type Account } from "@/lib/auth-store";
+import { useCurrentUser, useHydrated } from "@/lib/auth/store";
+import type { User } from "@/lib/auth/types";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,7 +13,7 @@ type Props = {
   title: string;
   action?: React.ReactNode;
   back?: { href: string; label: string };
-  children: (user: Account) => React.ReactNode;
+  children: (user: User) => React.ReactNode;
 };
 
 /** Shared by every profile sub-page: auth guard, sidebar and page heading */

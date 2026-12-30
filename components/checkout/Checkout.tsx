@@ -9,7 +9,7 @@ import { initialCartItems } from "@/components/cart/Cart";
 import QuantityStepper from "@/components/cart/QuantityStepper";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { formatAddress, useMyAddresses } from "@/lib/address-store";
-import { useCurrentUser, useHydrated } from "@/lib/auth-store";
+import { useCurrentUser, useHydrated } from "@/lib/auth/store";
 import { dummyVouchers, shippingOptions, vaBanks } from "@/lib/checkout";
 import { findCity, findProvince, provinces } from "@/lib/locations";
 import { formatRupiah } from "@/lib/products";
