@@ -299,7 +299,11 @@ const photos = $('#photos'), layoutPhotos = () => {
     p.style.setProperty('--dy', (cy - p.offsetTop - p.offsetHeight / 2).toFixed(1) + 'px');
   }
 };
-const spread = () => { photos.classList.add('in'); setTimeout(() => photos.classList.add('done'), 1700); };
+const spread = () => {
+  photos.classList.add('in');
+  if (calm) photos.classList.add('done');
+  else setTimeout(() => photos.classList.add('done'), 1700);
+};
 if (calm) spread();
 else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(spread, 250); } }, { rootMargin: '0px 0px -45% 0px' }).observe(photos);
 if (foot) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); foot.classList.add('shown'); setTimeout(() => foot.classList.add('done'), 1600); } }, { threshold: .3 }).observe(foot);

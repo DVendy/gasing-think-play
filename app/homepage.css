@@ -157,6 +157,8 @@
 .homepage .ph:hover{transform:rotate(var(--tilt)) scale(1.07)!important;transition-delay:0s!important;border-radius:3rem;box-shadow:0 24px 50px #14183240;z-index:3}
 .homepage .ph:hover div{scale:1.2}
 .homepage .ph:hover::after{box-shadow:inset 0 0 0 .8rem var(--bc)}
+/* The pile should ignore hover until its spread transition has finished. */
+.homepage .photos:not(.done){pointer-events:none}
 .homepage [data-reveal]{opacity:0;transform:translateY(5rem);transition:opacity .6s,transform .9s var(--spring),box-shadow .4s,border-radius .4s;transition-delay:calc(var(--i,0)*110ms)}
 /* photos wait as a pile in the middle (--dx/--dy come from main.js), then spread to their places */
 .homepage .photos:not(.in) .ph{transform:translate(var(--dx,0),var(--dy,0)) rotate(calc(var(--tilt)*2)) scale(.8);transition:none;pointer-events:none;box-shadow:0 14px 34px #14183233}
