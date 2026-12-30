@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
+const topics = ["Produk", "Pelatihan", "Kerja Sama", "Lainnya"];
 const field =
   "mt-2 w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm font-normal user-invalid:border-orange-500 user-invalid:bg-orange-50";
 const empty = { name: "", email: "", topic: "", message: "" };
@@ -40,18 +48,33 @@ export default function ContactForm() {
           Email
           <input {...bind("email")} type="email" placeholder="saya@email.com" />
         </label>
-        <label className="block">
-          Topik
-          <select {...bind("topic")}>
-            <option value="" disabled>
-              Pilih
-            </option>
-            <option>Produk</option>
-            <option>Pelatihan</option>
-            <option>Kerja Sama</option>
-            <option>Lainnya</option>
-          </select>
-        </label>
+        <div className="block">
+          <label htmlFor="contact-topic">Topik</label>
+          <Select
+            name="topic"
+            required
+            value={data.topic || null}
+            onValueChange={(value) => {
+              setData({ ...data, topic: value ?? "" });
+              setSent(false);
+            }}
+            items={topics.map((t) => ({ value: t, label: t }))}
+          >
+            <SelectTrigger
+              id="contact-topic"
+              className={`h-10! w-full cursor-pointer`}
+            >
+              <SelectValue placeholder="Pilih" />
+            </SelectTrigger>
+            <SelectContent className="p-1">
+              {topics.map((t) => (
+                <SelectItem key={t} value={t} className="cursor-pointer hover:bg-[#F3FAF5]!">
+                  {t}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         <label className="block">
           Pesan
           <textarea {...bind("message")} rows={6} />

@@ -21,13 +21,14 @@ export default function OrdersView() {
   const [selected, setSelected] = useState<Order | null>(null);
   const [now] = useState(() => Date.now());
 
-  const days = periods.find((p) => p.value === period)?.days ?? 90;
+  const days = periods.find((p) => p.value === period)?.days ?? null;
   const q = query.trim().toLowerCase();
   const list = orders
     .filter(
       (o) =>
         (tab === "all" || o.status === tab) &&
-        now - new Date(o.createdAt).getTime() <= days * 86_400_000,
+        (days === null ||
+          now - new Date(o.createdAt).getTime() <= days * 86_400_000),
     )
     .filter(
       (o) =>
@@ -87,9 +88,13 @@ export default function OrdersView() {
               <SelectTrigger className="h-9 rounded-full bg-slate-100 px-4 text-xs font-bold">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent align="end" className="w-50 min-w-50 p-2">
                 {periods.map((p) => (
-                  <SelectItem key={p.value} value={p.value}>
+                  <SelectItem
+                    key={p.value}
+                    value={p.value}
+                    className="pl-4 cursor-pointer"
+                  >
                     {p.label}
                   </SelectItem>
                 ))}

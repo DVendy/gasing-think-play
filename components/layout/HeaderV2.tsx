@@ -63,7 +63,14 @@ export default function HeaderV2({ cartCount = 0 }: { cartCount?: number }) {
             {cartCount > 0 && <b>{cartCount}</b>}
           </Link>
           {hydrated && user ? (
-            <Link className="login" href="/profile" prefetch={false}>
+            <Link className="login flex items-center gap-4" href="/profile" prefetch={false}>
+              <Image
+                src="/assets/auth/user.png"
+                alt=""
+                width={40}
+                height={40}
+                className="rounded-full"
+              />
               Hai, {user.name.split(" ")[0]}!
             </Link>
           ) : (
@@ -71,9 +78,15 @@ export default function HeaderV2({ cartCount = 0 }: { cartCount?: number }) {
               <Link className="login" href="/login">
                 Masuk
               </Link>
-              <Link className="btn flex items-center justify-center" href="/register">
+              <Link
+                className="btn flex items-center justify-center"
+                href="/register"
+              >
                 Daftar
-                <span dangerouslySetInnerHTML={{ __html: popMarkup }} className="absolute" />
+                <span
+                  dangerouslySetInnerHTML={{ __html: popMarkup }}
+                  className="absolute"
+                />
               </Link>
             </>
           )}

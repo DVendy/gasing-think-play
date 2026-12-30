@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import ContactForm from "@/components/contact/ContactForm";
 import PageShell from "@/components/layout/PageShell";
 import Image from "next/image";
@@ -5,7 +6,7 @@ import Image from "next/image";
 export default function ContactPage() {
   return (
     <PageShell>
-      <div className="mx-auto max-w-3xl px-6 pt-10">
+      <div className="mx-auto w-full max-w-[1000px] px-6 pt-10">
         <h1 className="mb-8 text-center text-3xl font-semibold md:text-4xl">
           Mari mengobrol dengan kami!
         </h1>
@@ -44,9 +45,10 @@ export default function ContactPage() {
             href="https://wa.me/6280000000000"
             target="_blank"
             rel="noreferrer"
-            className="relative rounded-full border border-[#12ad3c] bg-white px-6 py-3 text-sm font-bold text-[#12ad3c]"
+            className="relative rounded-full border border-[#12ad3c] bg-white px-6 py-3 font-bold text-[#12ad3c] flex items-center gap-2"
           >
             Minta Penawaran
+            <img src={"/assets/contact/wa.svg"} alt="" />
           </a>
         </section>
       </div>

@@ -73,8 +73,8 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
               <Image
                 src="/assets/auth/user.png"
                 alt=""
-                width={50}
-                height={50}
+                width={40}
+                height={40}
                 className="rounded-full"
               />
               Hai, {user.name.split(" ")[0]}!

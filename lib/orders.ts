@@ -161,9 +161,11 @@ export const tabs = [
 export type TabKey = (typeof tabs)[number]["key"];
 
 export const periods = [
-  { value: "1", label: "1 bulan terakhir", days: 30 },
-  { value: "3", label: "3 bulan terakhir", days: 90 },
-  { value: "6", label: "6 bulan terakhir", days: 180 },
+  { value: "1", label: "30 hari", days: 30 },
+  { value: "3", label: "3 bulan", days: 90 },
+  { value: "6", label: "6 bulan", days: 180 },
+  { value: "12", label: "1 tahun", days: 365 },
+  { value: "all", label: "Semua", days: null },
 ];
 
 // ---- MOCK DATA: replace with an API later ----

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ages, categories, products, subcategories } from "@/lib/products";
 import ProductCard from "./ProductCard";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -157,14 +157,17 @@ export default function Catalog() {
 
       <div>
         <div className="mb-4 flex flex-wrap justify-between gap-3">
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => update(() => setQuery(e.target.value))}
-            placeholder="Cari Produk"
-            aria-label="Cari Produk"
-            className="w-full max-w-xs rounded-full bg-slate-100 px-4 py-2 text-sm"
-          />
+          <div className="relative w-full max-w-xs">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-6 -translate-y-1/2 text-slate-500" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => update(() => setQuery(e.target.value))}
+              placeholder="Cari Produk"
+              aria-label="Cari Produk"
+              className="w-full rounded-full bg-slate-100 pr-4 pl-12 h-12"
+            />
+          </div>
           <Select
             value={sort}
             onValueChange={(value) => {
