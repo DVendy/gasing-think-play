@@ -1,32 +1,20 @@
-import BottomBackground from "@/components/home/BottomBackground";
-import CompetencyCards from "@/components/home/CompetencyCards";
-import Hero from "@/components/home/Hero";
-import Impact from "@/components/home/Impact";
-import MethodIntro from "@/components/home/MethodIntro";
-import PhotoCarousel from "@/components/home/PhotoCarousel";
-import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
+import HeaderV2 from "@/components/layout/HeaderV2";
+import HeroSection from "@/components/home/HeroSection";
+import JourneySection from "@/components/home/JourneySection";
+import ImpactSection from "@/components/home/ImpactSection";
+import HomeRuntime from "@/components/home/HomeRuntime";
+import "./homepage.css";
 
-// Backgrounds (header, hero, bottom section) span the full width.
-// Content and decorations stay limited to 1920px.
 export default function HomePage() {
   return (
-    <div className="w-full overflow-x-clip bg-white">
-      <Header cartCount={9} />
+    <div className="homepage w-full overflow-x-clip bg-white">
+      <HeaderV2 cartCount={9} />
       <main>
-        <Hero />
-        <div className="mx-auto max-w-[1920px]">
-          <PhotoCarousel />
-          <MethodIntro />
-        </div>
-        <BottomBackground>
-          <CompetencyCards />
-          <Impact />
-        </BottomBackground>
+        <HeroSection />
+        <JourneySection />
+        <ImpactSection />
       </main>
-      <div className="mx-auto max-w-[1920px]">
-        <Footer />
-      </div>
+      <HomeRuntime />
     </div>
   );
 }

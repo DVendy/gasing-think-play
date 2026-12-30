@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Shape Set">
+<mask id="stroke0_0_12" fill="white">
+<path d="M276.316 150C276.316 219.762 219.762 276.316 150 276.316C80.2377 276.316 23.6842 219.762 23.6842 150C23.6842 80.2377 80.2377 23.6842 150 23.6842C219.762 23.6842 276.316 80.2377 276.316 150Z"/>
+</mask>
+<path id="shape" d="M276.316 150C276.316 219.762 219.762 276.316 150 276.316C80.2377 276.316 23.6842 219.762 23.6842 150C23.6842 80.2377 80.2377 23.6842 150 23.6842C219.762 23.6842 276.316 80.2377 276.316 150Z" stroke-width="2" stroke="black" mask="url(#stroke0_0_12)"/>
+</g>
+</svg>
