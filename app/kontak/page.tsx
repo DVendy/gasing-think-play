@@ -35,6 +35,28 @@ export default function ContactPage() {
           <ContactForm />
         </div>
         <section className="relative mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#141834] p-8 text-white">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
+            <img
+              src="/assets/shapes/cloud-blue.svg"
+              alt=""
+              className="absolute -bottom-12 left-0 w-24"
+            />
+            <img
+              src="/assets/contact/line.svg"
+              alt=""
+              className="absolute right-0 bottom-0 h-full w-auto max-w-none"
+            />
+            <img
+              src="/assets/shapes/heart-red.svg"
+              alt=""
+              className="absolute right-60 bottom-2 w-12"
+            />
+          </div>
+          <img
+            src="/assets/shapes/flower-orange.svg"
+            alt=""
+            className="pointer-events-none absolute -top-7 -left-5 w-16"
+          />
           <h2 className="relative max-w-md text-2xl font-bold">
             Dapatkan{" "}
             <span className="font-normal text-cyan-300">harga spesial</span>{" "}
