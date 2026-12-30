@@ -23,9 +23,9 @@ export default function ProfileSidebar({ user, active }: { user: User; active: "
           </div>
         </div>
         <nav className="space-y-1 p-3">
-          <Link href="/profile" aria-current={active === "profile" ? "page" : undefined} className={item(active === "profile")}>Profil</Link>
-          <Link href="/profile/address" aria-current={active === "address" ? "page" : undefined} className={item(active === "address")}>Alamat</Link>
-          <Link href="/profile/orders" aria-current={active === "orders" ? "page" : undefined} className={item(active === "orders")}>Pesanan Saya</Link>
+          <Link href="/profile" prefetch={false} aria-current={active === "profile" ? "page" : undefined} className={item(active === "profile")}>Profil</Link>
+          <Link href="/profile/address" prefetch={false} aria-current={active === "address" ? "page" : undefined} className={item(active === "address")}>Alamat</Link>
+          <Link href="/profile/orders" prefetch={false} aria-current={active === "orders" ? "page" : undefined} className={item(active === "orders")}>Pesanan Saya</Link>
         </nav>
       </div>
       <button type="button" onClick={async () => { await logout(); router.replace("/login"); }} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 p-6 text-sm font-semibold text-orange-600">

@@ -190,7 +190,8 @@ export default function PaymentView() {
           </div>
 
           <Link
-            href={'/profile/orders'}
+            href="/profile/orders"
+            prefetch={false}
             className="w-full rounded-full bg-[#12ad3c] py-3 text-sm font-bold text-white hover:bg-[#0e9433]"
           >
             Cek Status Order

@@ -69,7 +69,7 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
             )}
           </Link>
           {hydrated && user ? (
-            <Link href="/profile" className="flex items-center gap-3">
+            <Link href="/profile" prefetch={false} className="flex items-center gap-3">
               <Image
                 src="/assets/auth/user.png"
                 alt=""

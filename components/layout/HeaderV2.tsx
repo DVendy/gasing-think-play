@@ -63,7 +63,7 @@ export default function HeaderV2({ cartCount = 0 }: { cartCount?: number }) {
             {cartCount > 0 && <b>{cartCount}</b>}
           </Link>
           {hydrated && user ? (
-            <Link className="login" href="/profile">
+            <Link className="login" href="/profile" prefetch={false}>
               Hai, {user.name.split(" ")[0]}!
             </Link>
           ) : (

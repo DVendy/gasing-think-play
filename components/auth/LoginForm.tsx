@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAuth } from "@/lib/auth/store";
 import { Field, PasswordField, primaryButton } from "./fields";
@@ -13,7 +12,6 @@ function redirectTarget() {
 }
 
 export default function LoginForm() {
-  const router = useRouter();
   const login = useAuth((s) => s.login);
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +27,9 @@ export default function LoginForm() {
         const result = await login(form.email, form.password);
         setSubmitting(false);
         if (result) return setError(result);
-        router.replace(redirectTarget());
+        // Start a fresh request so proxy checks the session cookie set by login,
+        // instead of reusing an anonymous prefetch redirect from the router cache.
+        window.location.replace(redirectTarget());
       }}
     >
       <Field
