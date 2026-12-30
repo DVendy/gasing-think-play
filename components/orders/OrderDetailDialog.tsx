@@ -7,11 +7,18 @@ import {
   Repeat,
   Truck,
   Wallet,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { vaBanks } from "@/lib/checkout";
 import {
   formatDateTime,
@@ -94,10 +101,19 @@ export default function OrderDetailDialog({
 
   return (
     <Dialog open={!!order} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-h-[92vh] gap-0 overflow-hidden rounded-3xl p-0 sm:max-w-4xl!">
-        <DialogTitle className="border-b border-slate-200 px-8 py-6 text-xl font-bold">
-          Detail Pesanan
-        </DialogTitle>
+      <DialogContent
+        className="max-h-[92vh] gap-0 overflow-hidden rounded-3xl p-0 sm:max-w-4xl!"
+        showCloseButton={false}
+      >
+        <div className="flex items-center justify-between border-b border-slate-200 px-8 py-6">
+          <DialogTitle className="text-xl font-bold">
+            Detail Pesanan
+          </DialogTitle>
+          <DialogClose render={<Button variant="ghost" size="icon-lg" className={"cursor-pointer"} />}>
+            <X className="size-6" />
+            <span className="sr-only">Close</span>
+          </DialogClose>
+        </div>
         {order && (
           <div className="grid max-h-[calc(92vh-5rem)] md:grid-cols-[1fr_17rem]">
             <div className="space-y-6 overflow-y-auto p-8">
@@ -231,15 +247,16 @@ export default function OrderDetailDialog({
                     <Wallet className="size-4" /> Bayar Sekarang
                   </Link>
                 )}
-                {order.status === "shipped" && order.shipping.trackingNumber && (
-                  <Link
-                    href={trackingHref(order.shipping.trackingNumber)}
-                    onClick={onClose}
-                    className={`${side} border-[#12ad3c] bg-[#12ad3c] text-white`}
-                  >
-                    <Truck className="size-4" /> Lacak Paket
-                  </Link>
-                )}
+                {order.status === "shipped" &&
+                  order.shipping.trackingNumber && (
+                    <Link
+                      href={trackingHref(order.shipping.trackingNumber)}
+                      onClick={onClose}
+                      className={`${side} border-[#12ad3c] bg-[#12ad3c] text-white`}
+                    >
+                      <Truck className="size-4" /> Lacak Paket
+                    </Link>
+                  )}
                 <Link
                   href={`/katalog/${order.items[0].productId}`}
                   onClick={onClose}

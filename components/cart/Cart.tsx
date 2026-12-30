@@ -53,7 +53,7 @@ export default function Cart() {
             </label>
             <Image src={item.image} alt="" width={80} height={60} />
             <div className="min-w-40 flex-1">
-              <h2 className="max-w-60 font-semibold leading-tight">
+              <h2 className="font-semibold leading-tight">
                 {item.name}
               </h2>
               <p className="mt-2 text-sm">{formatRupiah(item.price)}</p>

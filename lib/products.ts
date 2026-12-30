@@ -1,10 +1,17 @@
 export const categories = [
-  "Buku Modul",
+  "Buku Cerita",
   "Buku Pelajaran",
   "Mainan Edukasi",
 ] as const;
-export const subcategories = ["Buku Modul", "Buku Latihan"];
-export const ages = ["Guru", "Siswa", "Orang Tua", "Guru & Orang Tua"] as const;
+export const subcategories = [
+  "Modul Pelatihan Gasing",
+  "Pandai Matematika Gasing",
+  "Kurikulum",
+  "Mahir Berhitung",
+  "Kupas Angka",
+  "TOKU",
+];
+export const ages = ["4+", "6+", "10+", "Guru & Orang Tua"] as const;
 
 export type Product = {
   id: number;
@@ -28,14 +35,14 @@ const baseProducts = [
     image: "/assets/catalog/matematika-dasar.jpg",
     price: 125000,
     category: "Buku Pelajaran",
-    subcategory: "Buku Modul",
-    age: "Siswa",
+    subcategory: "Buku Cerita",
+    age: "4+",
   },
   {
     name: "Modul Pelatihan Gasing: Matematika Dasar: Penjumlahan, Perkalian, Pengurangan, Pembagian",
     image: "/assets/catalog/modul-pelatihan-gasing.jpg",
     price: 169000,
-    category: "Buku Modul",
+    category: "Buku Cerita",
     age: "Guru & Orang Tua",
   },
   {
@@ -44,7 +51,7 @@ const baseProducts = [
     price: 55000,
     category: "Buku Pelajaran",
     subcategory: "Buku Latihan",
-    age: "Siswa",
+    age: "6+",
   },
   {
     name: "Pandai Matematika Gasing: Pembagian",
@@ -52,7 +59,7 @@ const baseProducts = [
     price: 55000,
     category: "Buku Pelajaran",
     subcategory: "Buku Latihan",
-    age: "Siswa",
+    age: "10+",
   },
 ] satisfies Omit<Product, "id" | "createdAt" | "isRecomended">[];
 

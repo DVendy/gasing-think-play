@@ -59,7 +59,7 @@ export default function AuthShell({
           alt=""
           width={900}
           height={420}
-          className="pointer-events-none absolute bottom-[-50vh] left-1/2 -z-10 w-225 max-w-full -translate-x-1/2"
+          className="pointer-events-none absolute bottom-[-300px] left-1/2 -z-10 w-225 max-w-full -translate-x-1/2"
         />
         <div className="mx-auto max-w-lg px-6 pt-12 pb-24">
           <h1 className="mb-10 text-center text-4xl font-semibold md:text-5xl">

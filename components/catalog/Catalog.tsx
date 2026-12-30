@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ages, categories, products, subcategories } from "@/lib/products";
 import ProductCard from "./ProductCard";
+import { ChevronDown } from "lucide-react";
 
 const sorts = {
   recommended: "Rekomendasi",
@@ -116,9 +117,9 @@ export default function Catalog() {
                   aria-label="Subkategori"
                   aria-expanded={expanded}
                   onClick={() => setExpanded(!expanded)}
-                  className={expanded ? "rotate-180" : ""}
+                  className={`cursor-pointer ${expanded ? "rotate-180" : ""}`}
                 >
-                  ⌄
+                  <ChevronDown className="size-5"/>
                 </button>
               )}
             </div>

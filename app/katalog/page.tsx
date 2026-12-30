@@ -4,7 +4,7 @@ import PageShell from "@/components/layout/PageShell";
 
 export default function CatalogPage() {
   return (
-    <PageShell variant="v2">
+    <PageShell>
       <section className="relative overflow-hidden bg-[#f66a08] bg-[radial-gradient(#ff8a2b_3px,transparent_3px)] bg-size-[18px_18px] py-8 text-white">
         <Image
           src="/assets/catalog/header-shapes.svg"

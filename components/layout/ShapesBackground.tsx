@@ -24,7 +24,7 @@ export default function ShapesBackground({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative mx-auto max-w-[1920px]">
+    <div className="relative mx-auto w-full max-w-[1920px] px-32">
       {shapes.map(({ src, className }) => (
         <Image
           key={src}

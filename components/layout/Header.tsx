@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import Image from "next/image";
@@ -22,15 +23,13 @@ export default function Header({ cartCount = 0 }: { cartCount?: number }) {
     <header
       className={`${pathname !== "/" ? "sticky top-0 z-40 " : ""}${["/", "/login", "/register"].includes(pathname) ? "bg-[#fdf9f2]" : pathname === "/checkout" ? "bg-[#F8F9FF]" : "bg-white"}`}
     >
-      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-y-4 px-32 py-4">
+      <div className="mx-auto flex max-w-[1920px] flex-wrap items-center justify-between gap-y-4 px-32 py-2">
         <Link href="/" className="flex items-center gap-3 font-bold uppercase">
-          <Image
-            src="/assets/logo-gasing-think-play.png"
-            alt=""
-            width={40}
-            height={44}
+          <img
+            src="/assets/logo-gasing-think-play.svg"
+            alt="Gasing Think and Play"
+            className="h-14"
           />
-          <span className="text-sm sm:text-base">Gasing Think &amp; Play</span>
         </Link>
 
         <button
