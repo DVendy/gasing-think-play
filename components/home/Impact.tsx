@@ -10,7 +10,7 @@ const stats = [
 
 export default function Impact() {
   return (
-    <section className="relative bg-[#141834] pt-10 pb-20 text-white">
+    <section className="relative pt-10 pb-20 text-white">
       <Image
         src="/assets/impact/vector-1.svg"
         alt=""

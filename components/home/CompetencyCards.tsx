@@ -41,15 +41,7 @@ const cards = [
 
 export default function CompetencyCards() {
   return (
-    <section
-      className=""
-      style={{
-        backgroundImage: "url(/assets/star-bg-1.svg)",
-        backgroundSize: "cover",
-        backgroundPosition: "0% -15%",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
+    <section>
       <ul className="relative flex snap-x gap-6 overflow-x-auto px-6 pt-4 pb-8 lg:justify-center lg:gap-14 lg:overflow-visible lg:px-0 lg:pb-28">
         {cards.map((c) => (
           <li

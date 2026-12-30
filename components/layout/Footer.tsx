@@ -36,7 +36,7 @@ export default function Footer() {
         backgroundRepeat: "no-repeat",
       }}
     >
-      <div className="relative px-6 pt-0 pb-20 md:pb-8">
+      <div className="relative px-6 pt-0 pb-20 md:pb-0">
         <div className="relative flex flex-col items-center gap-6">
           <div className="flex items-center gap-5 opacity-80">
             {socials.map((s) => (

@@ -1,10 +1,10 @@
 "use client";
 
+import { useCurrentUser, useHydrated, type Account } from "@/lib/auth-store";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useCurrentUser, useHydrated, type Account } from "@/lib/auth-store";
 import ProfileSidebar from "./ProfileSidebar";
 
 type Props = {
@@ -16,7 +16,13 @@ type Props = {
 };
 
 /** Shared by every profile sub-page: auth guard, sidebar and page heading */
-export default function ProfileLayout({ active, title, action, back, children }: Props) {
+export default function ProfileLayout({
+  active,
+  title,
+  action,
+  back,
+  children,
+}: Props) {
   const router = useRouter();
   const hydrated = useHydrated();
   const user = useCurrentUser();
@@ -28,11 +34,14 @@ export default function ProfileLayout({ active, title, action, back, children }:
   if (!hydrated || !user) return <div className="min-h-96" />;
 
   return (
-    <div className="mx-auto grid max-w-[1560px] items-start gap-8 px-6 pt-10 md:grid-cols-[17rem_1fr]">
+    <div className="mx-auto grid w-full max-w-[1560px] items-start gap-8 px-6 pt-10 md:grid-cols-[17rem_1fr]">
       <ProfileSidebar user={user} active={active} />
       <div className="min-w-0">
         {back && (
-          <Link href={back.href} className="mb-3 inline-flex items-center gap-1 text-xs font-bold text-[#12ad3c]">
+          <Link
+            href={back.href}
+            className="mb-3 inline-flex items-center gap-1 text-xs font-bold text-[#12ad3c]"
+          >
             <ChevronLeft className="size-4" /> {back.label}
           </Link>
         )}
